@@ -26,7 +26,9 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           RELEASE_TAG: ${{ github.ref_name }}
         run: |
-          ZIP_PATH=$(ls release/fitlimit-web-store-*.zip | head -n 1)
+          EXPECTED_VERSION="${RELEASE_TAG#v}"
+          ZIP_PATH="release/fitlimit-web-store-${EXPECTED_VERSION}.zip"
+          test -f "${ZIP_PATH}" || { echo "Expected ${ZIP_PATH} matching tag ${RELEASE_TAG}"; exit 1; }
           gh release create "${RELEASE_TAG}" "${ZIP_PATH}" \
             --verify-tag \
             --title "FitLimit ${RELEASE_TAG}" \
