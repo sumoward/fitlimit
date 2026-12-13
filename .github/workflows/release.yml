@@ -1,0 +1,35 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run package:store
+      - name: Create GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ github.ref_name }}
+        run: |
+          EXPECTED_VERSION="${RELEASE_TAG#v}"
+          ZIP_PATH="release/fitlimit-web-store-${EXPECTED_VERSION}.zip"
+          test -f "${ZIP_PATH}" || { echo "Expected ${ZIP_PATH} matching tag ${RELEASE_TAG}"; exit 1; }
+          gh release create "${RELEASE_TAG}" "${ZIP_PATH}" \
+            --verify-tag \
+            --title "FitLimit ${RELEASE_TAG}" \
+            --generate-notes
