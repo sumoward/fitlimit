@@ -1,6 +1,13 @@
 # FitLimit — In-Browser Media Compressor
 
+[![CI](https://github.com/sumoward/fitlimit/actions/workflows/ci.yml/badge.svg)](https://github.com/sumoward/fitlimit/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Manifest V3](https://img.shields.io/badge/Chrome-Manifest%20V3-4285F4.svg)](https://developer.chrome.com/docs/extensions/develop/migrate/what-is-mv3)
+[![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-FFDD00?logo=buy-me-a-coffee&logoColor=black)](https://buymeacoffee.com/sumoward)
+
 A Manifest V3 Chrome extension (inspired by [OmaConvert](https://omarchyarchive.com/plugins/io-github-smorshenniygus-omaconvert/)) that shrinks images, animated GIFs, and videos to fit a target upload size limit **100% locally in your browser** — zero uploads to external servers.
+
+![FitLimit Popup](store/assets/01-popup.png)
 
 ## Features
 
@@ -34,3 +41,11 @@ npm run build     # Build production extension into dist/
 3. Enable **Developer mode** (top right).
 4. Click **Load unpacked** and select the `dist/` directory.
 5. Click the **FitLimit** toolbar icon to open the popup, or click **Side Panel ↗** for a persistent batch workspace.
+
+## Chrome Web Store Packaging
+
+```bash
+npm run package:store
+```
+
+Outputs a validated Chrome Web Store ZIP under `release/`. Store listing copy, privacy answers, and 1280×800 screenshots live in [`store/`](store/). See [`PRIVACY.md`](PRIVACY.md) and [`LICENSE`](LICENSE).
