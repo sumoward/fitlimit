@@ -49,3 +49,15 @@ npm run package:store
 ```
 
 Outputs a validated Chrome Web Store ZIP under `release/`. Store listing copy, privacy answers, and 1280×800 screenshots live in [`store/`](store/). See [`PRIVACY.md`](PRIVACY.md) and [`LICENSE`](LICENSE).
+
+## Documentation
+
+- **[GitHub Wiki](https://github.com/sumoward/fitlimit/wiki)** — Setup and
+  build, architecture, usage and FAQ, and AI & agent lessons learned
+- **[Privacy Policy](PRIVACY.md)** — local-only processing and permissions
+- **[Contributing](CONTRIBUTING.md)** · **[Security](SECURITY.md)** ·
+  **[Code of Conduct](CODE_OF_CONDUCT.md)**
+
+## Licence
+
+MIT — see [LICENSE](LICENSE). Copyright (c) 2026 Brian Ward.
